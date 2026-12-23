@@ -1,6 +1,6 @@
 # UI Compliance Review — litert_lm_android_sample_app (step 3.4 audit, 2026-08-13)
 
-Copied from `references/compliance_checklist_ui.md`; audited against the build that produced `bazel-bin/litertlm_chat.apk` (appbuild9, EXIT=0, 16 actions).
+Copied from `references/compliance_checklist_ui.md`; audited against the build that produced `bazel-bin/litertlm_chat.apk` (EXIT=0, 16 actions).
 Paths below: `K` = `litert_lm_android_sample_app/src/main/java/com/litertlm/chat/MainActivity.kt`, `X` = `litert_lm_android_sample_app/src/main/res/layout/activity_main.xml`, `M` = `litert_lm_android_sample_app/src/main/AndroidManifest.xml`, `B` = `litert_lm_android_sample_app/BUILD`, `MOD` = `litert_lm_android_sample_app/MODULE.bazel`.
 
 | Requirement | Status | Evidence |
@@ -11,7 +11,7 @@ Paths below: `K` = `litert_lm_android_sample_app/src/main/java/com/litertlm/chat
 | SDK Version (`minSdkVersion` >= 24) | Pass | M:5 `minSdkVersion="31"` |
 | SDK Version (`targetSdkVersion` >= 35) | Pass | M:5 `targetSdkVersion="35"` |
 | Bzlmod Config (Bazel 9, no WORKSPACE) | Pass | No WORKSPACE file exists; MODULE.bazel lines 1–45 define all deps (rules_android 0.7.1, rules_kotlin 2.3.20, rules_java 7.12.2, rules_jvm_external 6.2, rules_android_ndk 0.1.5) |
-| Bazel Platform Flag Setup (ARM64 Only) | Pass | `--android_platforms=@rules_android//:arm64-v8a` used in appbuild4–9 command lines (/tmp/appbuild9.log header) |
+| Bazel Platform Flag Setup (ARM64 Only) | Pass | `--android_platforms=@rules_android//:arm64-v8a` used in the build command lines |
 | AppCompat Avoidance (Extends `Activity`) | Pass | K:30 `class MainActivity : Activity()`; no androidx.appcompat in MODULE.bazel artifacts |
 | Bzlmod SDK Configuration Fallback | Pass | MOD `android_sdk_repository_extension.configure(path=…/Library/Android/sdk, api_level=35, build_tools_version="35.0.0")` |
 | Source Compilation Target | Pass | B:4 `kt_android_library(name="app_lib", srcs=glob([src/main/java/**/*.kt]))` |
@@ -51,4 +51,4 @@ Paths below: `K` = `litert_lm_android_sample_app/src/main/java/com/litertlm/chat
 | Background File Operations | Pass | K:145/220 and onAudioPicked: all copyToCache calls inside `withContext(Dispatchers.IO)` |
 | File Extension & Caching Preservation | Pass | K:copyToCache writes to `cacheDir` (K:325) under the resolved DISPLAY_NAME (original extension preserved); native calls receive `File` paths, never content:// |
 
-All items Pass; no Pending/Fail rows remain. Build evidence: /tmp/appbuild9.log `Build completed successfully` with `--android_platforms=@rules_android//:arm64-v8a`.
+All items Pass; no Pending/Fail rows remain. Build evidence: `Build completed successfully` with `--android_platforms=@rules_android//:arm64-v8a`.
